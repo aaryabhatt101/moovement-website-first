@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moo-vement for a Change</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:        #F2C4C4;
+      --pink-light:  #FAE8E8;
+      --pink-deep:   #C97F7C;
+      --brown:       #7B4F3A;
+      --brown-mid:   #A67358;
+      --nude:        #E8D5C0;
+      --nude-light:  #F5EDE3;
+      --warm-white:  #FDFAF6;
+      --text-dark:   #3B2418;
+      --text-mid:    #6B4530;
+      --text-light:  #9C7A68;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Shrikhand', cursive; font-weight: 400; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 68px;
+      background: rgba(253, 250, 246, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(123, 79, 58, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Shrikhand', cursive;
+      font-size: 1.25rem;
+      color: var(--brown);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-cta {
+      background: var(--brown) !important;
+      color: var(--warm-white) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+    }
+    .nav-cta:hover { background: var(--text-dark) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--brown); border-radius: 2px; }
+    .mobile-menu { display: none; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      padding-top: 68px;
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      /* =====================================================
+         ADD YOUR HERO IMAGE HERE
+         Replace the background-color line below with:
+           background-image: url('your-image.jpg');
+         Keep the other two lines (background-size, background-position).
+         ===================================================== */
+      background-color: var(--nude);
+      background-image: url('IMG_6484_VSCO 2.JPG');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(59, 36, 24, 0.62) 0%,
+        rgba(59, 36, 24, 0.28) 60%,
+        rgba(59, 36, 24, 0.08) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 6vw;
+      width: 100%;
+    }
+
+    .hero-content { max-width: 560px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--pink-light);
+      border: 1px solid rgba(242, 196, 196, 0.5);
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      margin-bottom: 2.4rem;
+      max-width: 460px;
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--pink-deep);
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+      border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    /* IMPACT BAR */
+    #impact { background: var(--brown); padding: 0; }
+    .impact-bar {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .impact-item {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .impact-item:last-child { border-right: none; }
+    .impact-num {
+      font-family: 'Shrikhand', cursive;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--pink-light);
+      line-height: 1;
+    }
+    .impact-label {
+      font-size: 0.85rem;
+      color: rgba(232,213,192,0.7);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 6vw; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--brown);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      font-weight: 300;
+      max-width: 560px;
+    }
+
+    /* ABOUT */
+    #about { background: var(--nude-light); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .about-image-stack { position: relative; height: 420px; }
+
+    .about-img {
+      position: absolute;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--nude);
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-placeholder-label {
+      font-size: 0.78rem; color: var(--text-light);
+      text-align: center; padding: 1.5rem;
+      border: 1.5px dashed rgba(123,79,58,0.2);
+      border-radius: 14px;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1.6;
+    }
+
+    .img-large { width: 70%; height: 300px; bottom: 0; left: 0; }
+    .img-small { width: 52%; height: 200px; top: 0; right: 0; box-shadow: 0 16px 48px rgba(59,36,24,0.12); }
+
+    .about-content { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .about-content p {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    .about-pillars { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.6rem; }
+
+    .pillar {
+      padding: 1rem 1.2rem;
+      background: white;
+      border-radius: 10px;
+      border-left: 2px solid var(--pink-deep);
+    }
+    .pillar-title { font-size: 0.85rem; font-weight: 600; color: var(--brown); margin-bottom: 0.2rem; }
+    .pillar-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.55; }
+
+    /* INITIATIVES */
+    #initiatives { background: var(--warm-white); }
+
+    .initiatives-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .initiative-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--nude-light);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .initiative-card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(59,36,24,0.09); }
+
+    .initiative-img {
+      height: 190px;
+      background: var(--nude);
+      overflow: hidden;
+      position: relative;
+    }
+    .initiative-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .initiative-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; color: var(--text-light);
+      text-align: center; padding: 1rem;
+      border-bottom: 1.5px dashed rgba(123,79,58,0.15);
+    }
+
+    .initiative-body { padding: 1.4rem 1.5rem 1.8rem; }
+    .initiative-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 0.4rem; }
+    .initiative-title { font-family: 'Shrikhand', cursive; font-size: 1.15rem; color: var(--brown); margin-bottom: 0.5rem; }
+    .initiative-desc { font-size: 0.87rem; line-height: 1.7; color: var(--text-mid); font-weight: 300; }
+
+    /* TEAM */
+    #team { background: var(--pink-light); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .team-card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(59,36,24,0.1); }
+
+    .team-photo {
+      height: 210px;
+      background: var(--nude);
+      overflow: hidden;
+    }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .team-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; color: var(--text-light);
+      text-align: center; padding: 1rem;
+      border-bottom: 1.5px dashed rgba(123,79,58,0.15);
+    }
+
+    .team-body { padding: 1.1rem 1rem 1.4rem; }
+    .team-name { font-family: 'Shrikhand', cursive; font-size: 1rem; color: var(--brown); margin-bottom: 0.2rem; }
+    .team-role { font-size: 0.73rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 0.45rem; }
+    .team-bio { font-size: 0.82rem; line-height: 1.6; color: var(--text-light); font-weight: 300; }
+
+    .team-join {
+      margin-top: 2.5rem;
+      background: white;
+      border-radius: 16px;
+      padding: 2.2rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      flex-wrap: wrap;
+      border: 1px solid rgba(123,79,58,0.1);
+    }
+    .team-join h3 { font-size: 1.25rem; color: var(--brown); margin-bottom: 0.3rem; }
+    .team-join p { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; }
+
+    /* GET INVOLVED */
+    #involved { background: var(--warm-white); }
+
+    .involved-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin-top: 3rem;
+    }
+
+    .involved-card {
+      border-radius: 16px;
+      padding: 2.2rem 2.4rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+
+    .card-donate { background: var(--brown); }
+    .card-music  { background: var(--nude-light); border: 1px solid rgba(123,79,58,0.1); }
+    .card-vol    { background: var(--pink-light); border: 1px solid rgba(217,146,143,0.2); }
+    .card-share  { background: var(--nude); border: 1px solid rgba(123,79,58,0.1); }
+
+    .involved-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--pink-light);
+    }
+    .card-music .involved-label,
+    .card-vol .involved-label,
+    .card-share .involved-label { color: var(--pink-deep); }
+
+    .involved-title { font-family: 'Shrikhand', cursive; font-size: 1.4rem; color: var(--nude-light); }
+    .card-music .involved-title,
+    .card-vol .involved-title,
+    .card-share .involved-title { color: var(--brown); }
+
+    .involved-desc { font-size: 0.88rem; line-height: 1.75; color: rgba(232,213,192,0.8); font-weight: 300; flex: 1; }
+    .card-music .involved-desc,
+    .card-vol .involved-desc,
+    .card-share .involved-desc { color: var(--text-mid); }
+
+    .btn-card {
+      display: inline-block; align-self: flex-start;
+      padding: 0.65rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.84rem; font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-card:hover { transform: translateY(-1px); }
+
+    .card-donate .btn-card { background: var(--pink-light); color: var(--brown); }
+    .card-donate .btn-card:hover { background: white; }
+    .card-music .btn-card,
+    .card-vol .btn-card,
+    .card-share .btn-card { background: var(--brown); color: white; }
+    .card-music .btn-card:hover,
+    .card-vol .btn-card:hover,
+    .card-share .btn-card:hover { background: var(--text-dark); }
+
+    /* CONTACT */
+    #contact { background: var(--nude-light); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.8rem; }
+
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+    .contact-dot {
+      width: 6px; height: 6px;
+      background: var(--pink-deep);
+      border-radius: 50%;
+      margin-top: 6px; flex-shrink: 0;
+    }
+
+    .contact-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink-deep); margin-bottom: 0.15rem; }
+    .contact-value { font-size: 0.9rem; color: var(--text-mid); font-weight: 300; }
+
+    .contact-socials { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.3rem; }
+    .social-btn {
+      height: 36px;
+      padding: 0 1rem;
+      border-radius: 100px;
+      background: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--brown);
+      border: 1px solid rgba(123,79,58,0.12);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-btn:hover { background: var(--nude); border-color: var(--brown-mid); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brown); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(123,79,58,0.18);
+      border-radius: 10px;
+      background: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--brown-mid); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    /* FOOTER */
+    footer { background: var(--text-dark); padding: 3rem 6vw 2rem; }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo { font-family: 'Shrikhand', cursive; font-size: 1.3rem; color: var(--pink-light); }
+    .footer-tagline { font-size: 0.8rem; color: rgba(232,213,192,0.45); margin-top: 0.2rem; }
+
+    .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.82rem; color: rgba(232,213,192,0.55); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--pink-light); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(232,213,192,0.3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-stack { height: 260px; }
+      .initiatives-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .impact-bar { grid-template-columns: 1fr; }
+      .impact-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 2rem 2.5rem; }
+      .impact-item:last-child { border-bottom: none; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 5vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu {
+        position: fixed; top: 68px; left: 0; right: 0;
+        background: var(--warm-white);
+        border-bottom: 1px solid rgba(123,79,58,0.1);
+        padding: 1.5rem 5vw;
+        display: flex; flex-direction: column; gap: 1.2rem;
+        z-index: 99;
+      }
+      .mobile-menu a { font-size: 0.95rem; font-weight: 500; color: var(--text-mid); text-decoration: none; }
+      .involved-grid { grid-template-columns: 1fr; }
+      .initiatives-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 4rem 5vw; }
+    }
+
+    /* SCROLL ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-logo">Moo-vement for a Change</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#initiatives">Our Work</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#involved" class="nav-cta">Donate</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#initiatives" onclick="closeMenu()">Our Work</a>
+    <a href="#team" onclick="closeMenu()">Team</a>
+    <a href="#involved" onclick="closeMenu()">Get Involved</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="#involved" onclick="closeMenu()" class="btn-primary" style="text-align:center;">Donate</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <!--
+      HERO BACKGROUND IMAGE
+      To add your photo, find the .hero-bg CSS rule above and set:
+        background-image: url('your-photo.jpg');
+      The dark overlay will keep text readable automatically.
+    -->
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-eyebrow">Animal Welfare · Environmental Sustainability</div>
+        <h1 class="hero-title">
+          Making a<br/>Moo-vement<br/>for Change
+        </h1>
+        <p class="hero-desc">
+          We work at the intersection of animal welfare and environmental sustainability, reforming factory farming through rescue, fundraising, and education.
+        </p>
+        <div class="hero-buttons">
+          <a href="#involved" class="btn-primary">Support Our Work</a>
+          <a href="#about" class="btn-outline">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT BAR -->
+  <div id="impact">
+    <div class="impact-bar">
+      <div class="impact-item fade-up">
+        <div class="impact-num">22,000+</div>
+        <div class="impact-label">Animals supported across sanctuaries and gaushalas</div>
+      </div>
+      <div class="impact-item fade-up" style="transition-delay:0.1s">
+        <div class="impact-num">International Reach</div>
+        <div class="impact-label">Supporting animals globally</div>
+      </div>
+      <div class="impact-item fade-up" style="transition-delay:0.2s">
+        <div class="impact-num">Growing</div>
+        <div class="impact-label">Music for a Moo-vement fundraiser series, ongoing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="fade-up">
+        <div class="section-tag">Who We Are</div>
+        <h2 class="section-title">About Moo-vement for a Change</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image-stack fade-up">
+          <div class="about-img img-large">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="your-photo.jpg" alt="Our work">
+            -->
+              <img src="IMG_6202_VSCO 3.JPG" alt="Our work">
+
+          </div>
+          <div class="about-img img-small">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="your-photo2.jpg" alt="Sanctuary animals">
+            -->
+            <img src="IMG_6511 5.JPG" alt="Sanctuary animals">
+          </div>
+        </div>
+        <div class="about-content fade-up" style="transition-delay:0.1s">
+          <p>
+            Moo-vement for a Change is a nonprofit working at the intersection of animal welfare and environmental sustainability, with a specific focus on reforming practices within the factory farming industry.
+          </p>
+          <p>Moo-vement for a Change is a nonprofit at the intersection of animal welfare and environmental sustainability, taking on one of the most overlooked drivers of both: factory farming.</p>
+          <p>We raise funds for sanctuaries caring for rescued farm animals, educate our community on the realities of industrial farming, and advocate for systemic change. We believe people deserve to know what is actually going on, and that real change starts there.</p>
+
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-title">Financial Support</div>
+              <div class="pillar-desc">Fundraising to support sanctuaries and gaushalas that provide lifelong care to rescued farm animals.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Advocacy and Education</div>
+              <div class="pillar-desc">Research-based content, workshops, and community conversations that make a complex issue more visible.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Community Building</div>
+              <div class="pillar-desc">Bringing people together through events, music, and collaboration with leaders in this field.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INITIATIVES -->
+  <section id="initiatives">
+    <div class="section-inner">
+      <div class="initiatives-header fade-up">
+        <div>
+          <div class="section-tag">What We Do</div>
+          <h2 class="section-title">Our Initiatives</h2>
+        </div>
+        <p class="section-subtitle" style="max-width:360px; margin: 0;">Three ways we are driving change on the ground, in the community, and across social media.</p>
+      </div>
+      <div class="initiatives-grid">
+        <div class="initiative-card fade-up">
+          <div class="initiative-img">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="e9429891-0094-409b-8517-bdb85b9c3a5a_VSCO.JPG" alt="Sanctuary Support">
+            -->
+            <img src="e9429891-0094-409b-8517-bdb85b9c3a5a_VSCO.JPG" alt="Sanctuary Support">
+
+          </div>
+          <div class="initiative-body">
+            <div class="initiative-tag">Financial</div>
+            <div class="initiative-title">Sanctuary Support</div>
+            <p class="initiative-desc">We raise funds to support animal sanctuaries and gaushalas in the US and India that provide lifelong care to cows and other farm animals rescued from factory farms and slaughterhouses.</p>
+          </div>
+        </div>
+        <div class="initiative-card fade-up" style="transition-delay:0.1s">
+          <div class="initiative-img">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="55C08DCE-6E93-4330-B272-6485B3B315E9.JPG" alt="Music for a Moo-vement">
+            -->
+            <img src="55C08DCE-6E93-4330-B272-6485B3B315E9.JPG" alt="Music for a Moo-vement">
+
+          </div>
+          <div class="initiative-body">
+            <div class="initiative-tag">Fundraising</div>
+            <div class="initiative-title">Music for a Moo-vement</div>
+            <p class="initiative-desc">From musical fundraisers to community events, we raise funds in ways that bring people together. Music for a Moo-vement is our signature series, but the common thread is always the same: purpose and community.</p>
+
+          </div>
+        </div>
+        <div class="initiative-card fade-up" style="transition-delay:0.2s">
+          <div class="initiative-img">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="IMG_6507 3.JPG" alt="Education and Advocacy">
+            -->
+            <img src="IMG_6507 3.JPG" alt="Education and Advocacy">
+          </div>
+          <div class="initiative-body">
+            <div class="initiative-tag">Advocacy</div>
+            <div class="initiative-title">Education and Advocacy</div>
+            <p class="initiative-desc">We share accessible, research-based content on social media and host workshops with leaders in this space, covering everything from animal welfare to the environmental consequences of industrial farming, including its outsized contribution to methane emissions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-inner">
+      <div class="fade-up">
+        <div class="section-tag">The People Behind It</div>
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">Passionate individuals committed to making this moo-vement a reality.</p>
+      </div>
+      <div class="team-grid">
+
+        <!-- TEAM MEMBER 1: fill in name, role, bio and swap placeholder for your img tag -->
+        <div class="team-card fade-up">
+          <div class="team-photo">
+            <!--
+              ADD PHOTO: replace the div below with
+              <img src="photo1.jpg" alt="Name">
+            -->
+            <img src="IMG_2450.JPG" alt="Aarya Bhatt" style="object-fit:cover; object-position: center; transform: scale(2);">
+          </div>
+          <div class="team-body">
+            <div class="team-name">Aarya Bhatt</div>
+            <div class="team-role">Founder and Executive Director</div>
+          </div>
+        </div>
+
+        <!-- TEAM MEMBER 2 -->
+        <div class="team-card fade-up" style="transition-delay:0.08s">
+          <div class="team-photo">
+            <img src="DSCF4054 2.JPG" alt="Helene Sargent">
+          </div>
+          <div class="team-body">
+            <div class="team-name">Helene Sargent</div>
+            <div class="team-role">Strategy Director</div>
+          </div>
+        </div>
+
+        <!-- TEAM MEMBER 3 -->
+        <div class="team-card fade-up" style="transition-delay:0.16s">
+          <div class="team-photo">
+            <img src="IMG_5826 2.JPEG" alt="Kourtnee Henderson" style="object-position: center 30%;">
+          </div>
+          <div class="team-body">
+            <div class="team-name">Kourtnee Henderson</div>
+            <div class="team-role">Director of Operations</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="team-join fade-up">
+        <div>
+          <h3>Join Our Team</h3>
+          <p>We are currently accepting applications for new positions. If you are passionate about animal welfare and environmental change, we would love to hear from you.</p>
+        </div>
+        <a href="https://linktr.ee/moovementfac" target="_blank" class="btn-primary">Apply Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section id="involved">
+    <div class="section-inner">
+      <div class="fade-up">
+        <div class="section-tag">Make a Difference</div>
+        <h2 class="section-title">Get Involved</h2>
+        <p class="section-subtitle">There are many ways to support the movement. Find what feels right for you.</p>
+      </div>
+      <div class="involved-grid">
+        <div class="involved-card card-donate fade-up">
+          <div class="involved-label">Support</div>
+          <div class="involved-title">Donate</div>
+          <p class="involved-desc">Your donation goes directly toward supporting sanctuaries and gaushalas that care for rescued animals. Every contribution makes a real difference.</p>
+          <!-- Replace # with your donation link (PayPal, GoFundMe, etc.) -->
+          <a href="https://venmo.com/u/MoovementForChange" target="_blank" class="btn-card">Donate Now</a>
+        </div>
+        <div class="involved-card card-music fade-up" style="transition-delay:0.1s">
+          <div class="involved-label">Spread Awareness</div>
+          <div class="involved-title">Follow and Share</div>
+          <p class="involved-desc">Follow us on social media and share our content. Helping more people understand this issue is one of the most impactful things you can do.</p>
+          <a href="https://www.instagram.com/moovement_fora_change" target="_blank" class="btn-card">Follow Us</a>
+        </div>
+        <div class="involved-card card-vol fade-up" style="transition-delay:0.15s">
+          <div class="involved-label">Get Involved</div>
+          <div class="involved-title">Volunteer</div>
+          <p class="involved-desc">From event support to content creation, there are many ways to lend your skills to the cause.</p>
+          <a href="#contact" class="btn-card">Get in Touch</a>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="fade-up">
+        <div class="section-tag">Reach Out</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Whether you have a question, want to collaborate, or are interested in joining our team, we would love to hear from you.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div>
+              <div class="contact-label">Email</div>
+              <!-- Replace with your actual email -->
+              <div class="contact-value">moovementfac@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-dot"></div>
+            <div>
+              <div class="contact-label">Based In</div>
+              <div class="contact-value">United States</div>
+            </div>
+          </div>
+        
+          <div>
+            <div class="contact-label" style="margin-bottom:0.6rem;">Follow Us</div>
+            <div class="contact-socials">
+              <!-- Replace # with your actual social links -->
+              <a href="https://www.instagram.com/moovement_fora_change?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="social-btn">Instagram</a>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form fade-up" style="transition-delay:0.1s" action="https://formspree.io/f/maqplovn" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Doe" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="reason">I am reaching out about</label>
+            <select id="reason">
+              <option value="">Select a reason</option>
+              <option>General question</option>
+              <option>Donation or partnership</option>
+              <option>Volunteering</option>
+              <option>Open positions</option>
+              <option>Media or press</option>
+              <option>Workshop inquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us more..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="form-success" style="display:none; color:var(--brown); font-size:0.85rem; font-weight:500; margin-top:0.5rem;">
+            Message sent. We will be in touch soon.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Moo-vement for a Change</div>
+        <div class="footer-tagline">Animal welfare · Environmental sustainability · Community</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#initiatives">Our Work</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#involved">Get Involved</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Moo-vement for a Change. All rights reserved.</p>
+      <p>Made with care for the animals.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').style.display = 'none';
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-success').style.display = 'block';
+      e.target.reset();
+      setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+    }
+  </script>
+</body>
+</html>
